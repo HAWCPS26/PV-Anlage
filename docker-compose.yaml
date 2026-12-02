@@ -1,0 +1,16 @@
+services:
+  pv:
+    build: .
+    environment:
+      # Verfügbare Profile: summer (Standard) | cloudy | winter | sine
+      PV_PROFILE: ${PV_PROFILE:-summer}
+      TICKGEN_URL: opc.tcp://tickgen:4840/AdaptiveEnergySystem/TickGen
+    ports:
+      - "4843:4843"
+    networks:
+      - powergrid
+
+networks:
+  powergrid:
+    external: true
+    name: adaptiveenergysystem_powergrid
